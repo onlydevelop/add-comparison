@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.productservice.ProductControllerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-05-10T16:37:13.703Z" hostname="Dipanjans-MacBook-Air.local" time="4.576">
+  <properties/>
+  <testcase name="getProduct_notFound()" classname="com.example.productservice.ProductControllerTest" time="0.725"/>
+  <testcase name="listProducts_empty()" classname="com.example.productservice.ProductControllerTest" time="0.291"/>
+  <testcase name="deleteProduct_notFound()" classname="com.example.productservice.ProductControllerTest" time="0.462"/>
+  <testcase name="getProduct_found()" classname="com.example.productservice.ProductControllerTest" time="0.263"/>
+  <testcase name="updateProduct_notFound()" classname="com.example.productservice.ProductControllerTest" time="0.211"/>
+  <testcase name="createProduct_returns201WithBody()" classname="com.example.productservice.ProductControllerTest" time="0.18"/>
+  <testcase name="deleteProduct_found()" classname="com.example.productservice.ProductControllerTest" time="0.191"/>
+  <testcase name="updateProduct_found()" classname="com.example.productservice.ProductControllerTest" time="0.187"/>
+  <system-out><![CDATA[22:07:13.778 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.productservice.ProductControllerTest]: ProductControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:07:13.845 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.productservice.ProductServiceApplication for test class com.example.productservice.ProductControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:14.053+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:14.054+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:14.366+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:14.394+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:14.579+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:14.602+05:30  INFO 90680 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.13.Final
+2026-05-10T22:07:14.619+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:14.773+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:14.788+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-10T22:07:14.893+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:14.895+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-10T22:07:14.926+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:15.336+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:15.353+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:15.539+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:15.736+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:15.736+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:15.737+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:15.759+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 1.838 seconds (process running for 2.49)
+2026-05-10T22:07:15.769+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:15.771+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-05-10T22:07:15.775+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:15.794+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:15.794+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:15.859+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:15.863+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:15.920+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:15.921+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:15.926+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:15.927+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-05-10T22:07:15.928+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:15.929+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-05-10T22:07:15.929+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:15.942+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:15.944+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:15.980+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:16.050+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:16.050+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:16.050+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:16.056+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.279 seconds (process running for 2.786)
+2026-05-10T22:07:16.493+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:16.494+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown initiated...
+2026-05-10T22:07:16.495+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:16.508+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:16.508+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:16.568+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:16.572+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:16.611+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:16.612+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:16.624+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:16.625+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-05-10T22:07:16.627+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:16.627+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-05-10T22:07:16.628+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:16.641+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:16.642+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:16.667+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:16.709+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:16.709+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:16.710+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:16.714+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.218 seconds (process running for 3.444)
+2026-05-10T22:07:16.785+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:16.785+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown initiated...
+2026-05-10T22:07:16.797+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:16.809+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:16.810+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:16.867+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:16.870+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:16.899+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:16.900+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:16.905+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:16.905+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-05-10T22:07:16.906+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn23: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:16.907+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-05-10T22:07:16.907+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-4)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:16.921+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:16.923+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:16.954+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:16.989+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:16.989+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:16.990+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-05-10T22:07:16.993+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.195 seconds (process running for 3.724)
+2026-05-10T22:07:17.247+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.248+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown initiated...
+2026-05-10T22:07:17.256+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:17.268+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:17.268+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:17.323+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:17.327+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:17.356+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:17.357+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:17.362+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:17.362+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-05-10T22:07:17.364+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection conn31: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:17.364+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-05-10T22:07:17.364+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-5)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:17.375+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:17.377+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.398+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:17.438+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:17.438+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:17.438+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:17.442+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.184 seconds (process running for 4.173)
+2026-05-10T22:07:17.512+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.513+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown initiated...
+2026-05-10T22:07:17.540+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:17.553+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:17.553+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:17.604+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:17.607+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:17.635+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:17.636+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:17.641+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:17.641+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Starting...
+2026-05-10T22:07:17.642+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-6 - Added connection conn34: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:17.643+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Start completed.
+2026-05-10T22:07:17.643+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-6)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:17.653+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:17.655+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.673+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:17.707+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:17.707+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:17.707+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:17.711+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.169 seconds (process running for 4.441)
+2026-05-10T22:07:17.722+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.722+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown initiated...
+2026-05-10T22:07:17.723+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-6 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:17.733+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:17.733+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:17.780+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:17.782+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:17.812+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:17.813+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:17.817+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:17.817+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Starting...
+2026-05-10T22:07:17.818+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-7 - Added connection conn35: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:17.818+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Start completed.
+2026-05-10T22:07:17.819+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-7)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:17.829+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:17.830+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.847+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:17.878+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:17.879+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:17.879+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:17.882+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.158 seconds (process running for 4.613)
+2026-05-10T22:07:17.902+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:17.903+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown initiated...
+2026-05-10T22:07:17.903+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-7 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:17.915+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:17.915+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:17.968+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:17.971+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:17.998+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:17.999+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:18.003+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:18.004+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Starting...
+2026-05-10T22:07:18.005+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-8 - Added connection conn36: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:18.005+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Start completed.
+2026-05-10T22:07:18.005+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-8)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:18.016+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:18.018+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:18.037+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:18.069+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:18.069+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:18.069+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:18.073+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.169 seconds (process running for 4.803)
+2026-05-10T22:07:18.093+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:18.093+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Shutdown initiated...
+2026-05-10T22:07:18.094+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-8 - Shutdown completed.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.4.5)
+
+2026-05-10T22:07:18.104+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Starting ProductControllerTest using Java 21.0.10 with PID 90680 (started by db in /Users/db/anvil/add-comparison/product-service)
+2026-05-10T22:07:18.104+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : No active profile set, falling back to 1 default profile: "default"
+2026-05-10T22:07:18.156+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-10T22:07:18.159+05:30  INFO 90680 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 1 JPA repository interface.
+2026-05-10T22:07:18.187+05:30  INFO 90680 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-10T22:07:18.188+05:30  INFO 90680 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-05-10T22:07:18.192+05:30  INFO 90680 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-10T22:07:18.192+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Starting...
+2026-05-10T22:07:18.194+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-9 - Added connection conn37: url=jdbc:h2:mem:productdb user=SA
+2026-05-10T22:07:18.194+05:30  INFO 90680 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-9 - Start completed.
+2026-05-10T22:07:18.194+05:30  INFO 90680 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-9)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-10T22:07:18.205+05:30  INFO 90680 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-10T22:07:18.206+05:30  INFO 90680 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-10T22:07:18.224+05:30  WARN 90680 --- [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-10T22:07:18.256+05:30  INFO 90680 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-05-10T22:07:18.256+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-05-10T22:07:18.256+05:30  INFO 90680 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-05-10T22:07:18.259+05:30  INFO 90680 --- [    Test worker] c.e.p.ProductControllerTest              : Started ProductControllerTest in 0.164 seconds (process running for 4.99)
+]]></system-out>
+  <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/Users/db/.gradle/caches/modules-2/files-2.1/net.bytebuddy/byte-buddy-agent/1.15.11/a38b16385e867f59a641330f0362ebe742788ed8/byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+</testsuite>
